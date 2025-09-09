@@ -64,4 +64,4 @@ En esta sección realizamos el **perfilamiento y análisis de la calidad de los 
    - Representación vectorial (TF-IDF, embeddings, según el algoritmo).
    
 📌 **El siguiente link lleva al código que presenta todo el entendimiento de los datos**:  
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/usuario/repositorio/blob/main/notebooks/02_entendimiento_datos.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
