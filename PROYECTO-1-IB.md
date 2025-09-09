@@ -1,4 +1,4 @@
-# IV. Etapa 1. Construcción de modelos de analítica de textos
+# Etapa 1. Construcción de modelos de analítica de textos
 
 ## Objetivo
 - Aplicar la metodología de analítica de textos para la construcción de soluciones de analítica alineadas con los objetivos de organizaciones en un contexto de aplicación.
