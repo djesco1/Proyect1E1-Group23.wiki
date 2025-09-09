@@ -40,3 +40,28 @@ Se requiere construir un modelo analítico que permita:
 | **Construcción de modelos** | 3 modelos diferentes (cada estudiante responsable de uno): <br>1. Naive Bayes (MultinomialNB) <br>2. Random Forest / Árbol de decisión <br>3. KNN (K-Nearest Neighbors) <br>**Actualización:** Cada 1–2 meses o cuando se incorpore nuevo dataset significativo <br>**Tiempo disponible:** 2–3 semanas incluyendo ingeniería de características y evaluación |
 | **Ingeniería de características** | - Texto completo de la opinión (`textos`) → vectorización TF-IDF o CountVectorizer <br>- Lematización y eliminación de stopwords <br>- Tokenización, normalización a minúsculas <br>- Identificación de palabras clave relevantes para cada ODS |
 | **Monitoreo** | No se diligencia en esta etapa |
+
+## Sección 2. Entendimiento y preparación de los datos 
+
+En esta sección realizamos el **perfilamiento y análisis de la calidad de los datos**, además de aplicar las transformaciones necesarias para preparar el dataset.  
+
+### Objetivos
+- Explorar y comprender la calidad del dataset.
+- Detectar valores faltantes, duplicados o inconsistencias.
+- Analizar la distribución de etiquetas (ODS 1, 3, 4).
+- Preparar las transformaciones de texto necesarias (limpieza, tokenización, vectorización).
+
+### Principales actividades realizadas
+1. **Carga del dataset** desde un archivo Excel (`textos`, `labels`).
+2. **Exploración inicial**:
+   - Número de filas y columnas.
+   - Tipos de datos.
+   - Valores faltantes o duplicados.
+3. **Análisis de distribución de etiquetas (ODS)** para identificar posibles desbalances.
+4. **Tratamiento de datos**:
+   - Normalización de textos (minúsculas, eliminación de puntuación, stopwords).
+   - Tokenización.
+   - Representación vectorial (TF-IDF, embeddings, según el algoritmo).
+   
+📌 **El siguiente link lleva al código que presenta todo el entendimiento de los datos**:  
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/usuario/repositorio/blob/main/notebooks/02_entendimiento_datos.ipynb)
