@@ -37,7 +37,7 @@ Se requiere construir un modelo analítico que permita:
 | **Fuentes de datos** | Archivo Excel (`textos` y `labels`)|
 | **Simulación de impacto** | - **Costos de decisiones incorrectas:** Recursos mal asignados <br>- **Beneficios:** Mejor focalización de recursos y políticas más efectivas <br>- **Criterios de éxito:** F1-score ≥ 0.8 <br>- **Restricciones de equidad:** Representar opiniones de todos los sectores de la población |
 | **Aprendizaje / Uso del modelo** | Por lotes inicialmente; frecuencia semanal o mensual |
-| **Construcción de modelos** | 3 modelos diferentes (cada estudiante responsable de uno): <br>1. Naive Bayes (MultinomialNB) <br>2. Random Forest / Árbol de decisión <br>3. KNN (K-Nearest Neighbors) <br>**Actualización:** Cada 1–2 meses o cuando se incorpore nuevo dataset significativo <br>**Tiempo disponible:** 2–3 semanas incluyendo ingeniería de características y evaluación |
+| **Construcción de modelos** | 3 modelos diferentes (cada estudiante responsable de uno): <br>1. SVM (Support Vector Machine) <br>2. Random Forest / Árbol de decisión <br>3. KNN (K-Nearest Neighbors) <br>**Actualización:** Cada 1–2 meses o cuando se incorpore nuevo dataset significativo <br>**Tiempo disponible:** 2–3 semanas incluyendo ingeniería de características y evaluación |
 | **Ingeniería de características** | - Texto completo de la opinión (`textos`) → vectorización TF-IDF o CountVectorizer <br>- Lematización y eliminación de stopwords <br>- Tokenización, normalización a minúsculas <br>- Identificación de palabras clave relevantes para cada ODS |
 | **Monitoreo** | No se diligencia en esta etapa |
 
@@ -65,3 +65,61 @@ En esta sección realizamos el **perfilamiento y análisis de la calidad de los 
    
 📌 **El siguiente link lleva al código que presenta todo el entendimiento de los datos**:  
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
+
+## Sección 3. Modelado y Evaluación
+
+En esta etapa se construyen y evalúan **tres modelos de aprendizaje automático** aplicados al problema de clasificación de opiniones según los Objetivos de Desarrollo Sostenible (ODS 1, 3 y 4).  
+El propósito es comparar el rendimiento de diferentes algoritmos y seleccionar el más adecuado con base en métricas cuantitativas y cualitativas.
+
+### Algoritmos seleccionados
+
+#### 🔹 Support Vector Machine (SVM)
+- **Descripción:**  
+  Es un algoritmo de clasificación supervisada que busca encontrar un hiperplano óptimo que separe las clases con el mayor margen posible.  
+- **Razón de uso:**  
+  SVM es muy efectivo en problemas de **alta dimensionalidad** como los textos vectorizados con TF-IDF, ya que maneja bien espacios grandes de características y suele ofrecer alta precisión.  
+- **Transformaciones utilizadas:**  
+  - Textos vectorizados con **TF-IDF** (unigramas + bigramas).  
+  - No requiere normalización adicional.  
+
+---
+
+#### 🔹 Random Forest
+- **Descripción:**  
+  Es un método de **ensamble** que combina múltiples árboles de decisión entrenados con subconjuntos de datos y características. La predicción final se obtiene por votación.  
+- **Razón de uso:**  
+  Random Forest es robusto frente al sobreajuste y permite interpretar la importancia de las características.  
+- **Transformaciones utilizadas:**  
+  - Textos vectorizados con **TF-IDF**.  
+  - No requiere normalización.  
+
+---
+
+#### 🔹 K-Nearest Neighbors (KNN)
+- **Descripción:**  
+  Algoritmo de clasificación basado en la similitud: un texto se clasifica según las etiquetas de sus **K vecinos más cercanos** en el espacio vectorial.  
+- **Razón de uso:**  
+  Permite capturar relaciones de proximidad semántica entre textos, útil en clasificación de opiniones.  
+- **Transformaciones utilizadas:**  
+  - Textos vectorizados con **TF-IDF**.  
+  - **Normalización (MinMaxScaler o StandardScaler)** aplicada tras la vectorización.  
+  - Opcionalmente reducción de dimensionalidad (SVD).  
+
+
+## Asignación de responsables
+
+Cada estudiante del grupo se responsabilizó de un modelo analítico:  
+
+- **SVM:** *Tomás Velasquez*  
+- **Random Forest:** *Dilan Escobar*  
+- **KNN:** *Daniel Espitia*  
+
+---
+
+## 3.4 Código y experimentación
+
+El código completo con la construcción de los modelos, entrenamiento y evaluación puede consultarse en el siguiente enlace:  
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
+
+---
