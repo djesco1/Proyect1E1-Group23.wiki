@@ -106,7 +106,7 @@ El propósito es comparar el rendimiento de diferentes algoritmos y seleccionar 
   - Opcionalmente reducción de dimensionalidad (SVD).  
 
 
-## Asignación de responsables
+### Asignación de responsables
 
 Cada estudiante del grupo se responsabilizó de un modelo analítico:  
 
@@ -116,7 +116,7 @@ Cada estudiante del grupo se responsabilizó de un modelo analítico:
 
 ---
 
-## 3.4 Código y experimentación
+### Código y experimentación
 
 El código completo con la construcción de los modelos, entrenamiento y evaluación puede consultarse en el siguiente enlace:  
 
