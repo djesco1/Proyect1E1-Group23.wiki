@@ -126,7 +126,7 @@ El código completo con la construcción de los modelos, entrenamiento y evaluac
 
 ## Sección 4. Resultados 
 
-### a. Descripción de los resultados obtenidos
+### Descripción de los resultados obtenidos
 Se evaluaron tres algoritmos de clasificación de texto para asignar automáticamente opiniones a tres Objetivos de Desarrollo Sostenible (ODS): **ODS 1 (Fin de la pobreza)**, **ODS 3 (Salud y bienestar)** y **ODS 4 (Educación de calidad)**.  
 
 Los principales hallazgos de las métricas son:
@@ -153,7 +153,7 @@ Los principales hallazgos de las métricas son:
 
 En general, **los tres modelos superaron el 94% de accuracy en prueba**, lo que confirma la viabilidad de aplicar técnicas de aprendizaje automático en la clasificación de opiniones según ODS.
 
-## Parte B. Análisis de las palabras identificadas y su relación con los ODS
+###  Análisis de las palabras identificadas y su relación con los ODS
 
 A partir de los modelos analíticos aplicados (Random Forest y otros clasificadores), se identificaron las palabras con mayor relevancia en la clasificación de los textos. Entre ellas destacan:
 
@@ -184,6 +184,10 @@ En síntesis, la utilidad de esta información radica en que ayuda a la organiza
 
 La generación de las etiquetas para los datos entregados se puede visualizar en la ultima sección del notebook.
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
+
+### Generar un video de máximo 5 minutos explicando su proyecto y resultados.
+El video lo pueden consultar desde este link:
+[Video Proyecto](https://www.loom.com/share/34ae94261378433aa51dd0a3ed79d299?sid=b8fe9b9e-cb9e-497c-b585-7e3030c88e90)
 
 ## Sección 5.  Trabajo en equipo  
 
