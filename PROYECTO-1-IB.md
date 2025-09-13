@@ -152,3 +152,30 @@ Los principales hallazgos de las métricas son:
   - Fortalezas: simplicidad y buena capacidad de detección en clases balanceadas.
 
 En general, **los tres modelos superaron el 94% de accuracy en prueba**, lo que confirma la viabilidad de aplicar técnicas de aprendizaje automático en la clasificación de opiniones según ODS.
+
+## Parte B. Análisis de las palabras identificadas y su relación con los ODS
+
+A partir de los modelos analíticos aplicados (Random Forest y otros clasificadores), se identificaron las palabras con mayor relevancia en la clasificación de los textos. Entre ellas destacan:
+
+- **ODS relacionados con Pobreza (ODS 1):** términos como *pobrez*, *pobr*, *ingres*, *hogar* y *tas pobrez* aparecen como los más relevantes. Esto refleja que existe una fuerte preocupación en la población sobre las condiciones económicas, la desigualdad de ingresos y las limitaciones que la pobreza genera en otros ámbitos (educación, salud, bienestar general).
+
+- **ODS relacionados con Salud (ODS 3):** palabras como *salud*, *medic*, *atencion*, *pacient*, *enfermedad*, *sanitari* y *atencion primari* evidencian que las opiniones recogen problemas de acceso a la atención médica, falta de recursos hospitalarios y dificultades en el sistema sanitario. Esto apunta a la necesidad de fortalecer políticas de atención primaria y garantizar cobertura médica equitativa.
+
+- **ODS relacionados con Educación (ODS 4):** aparecen términos como *educ*, *escuel*, *estudi*, *aprendizaj*, *docent*, *alumn*, *enseñ* y *escol*. Esto sugiere que la población percibe falencias en la calidad educativa, la infraestructura escolar y la formación docente, aspectos centrales para garantizar una educación inclusiva y de calidad.
+
+### Implicaciones estratégicas para la organización
+
+1. **Priorización de iniciativas:** Los resultados permiten identificar los temas más sensibles para la población (pobreza, salud y educación), alineados directamente con los ODS 1, 3 y 4. La organización puede enfocar sus recursos en intervenciones que tengan mayor impacto social.
+
+2. **Diseño de programas integrales:** Las palabras reflejan la interconexión entre pobreza, educación y salud. Por ejemplo, la pobreza limita el acceso a educación y servicios sanitarios, lo que perpetúa un ciclo de desigualdad. Estrategias integrales podrían incluir programas de becas, campañas de salud preventiva en comunidades vulnerables y apoyo económico a familias en situación de riesgo.
+
+3. **Comunicación y políticas públicas:** La evidencia basada en datos fortalece la justificación de nuevas políticas. Al contar con un análisis objetivo de las preocupaciones ciudadanas, la organización puede comunicar de forma más efectiva las áreas prioritarias a gobiernos, donantes e instituciones asociadas.
+
+### Justificación del valor de la información
+
+El análisis de palabras no solo muestra la capacidad predictiva del modelo, sino que ofrece **insumos estratégicos para la toma de decisiones**.  
+- Permite **detectar patrones temáticos** en grandes volúmenes de texto de forma automática.  
+- Facilita la **alineación con los ODS**, mostrando qué metas requieren mayor atención.  
+- Proporciona un **respaldo empírico** que valida la percepción ciudadana con herramientas analíticas.  
+
+En síntesis, la utilidad de esta información radica en que ayuda a la organización a **priorizar acciones, optimizar recursos y diseñar estrategias más focalizadas**, asegurando que las iniciativas contribuyan de forma directa al cumplimiento de los Objetivos de Desarrollo Sostenible.
