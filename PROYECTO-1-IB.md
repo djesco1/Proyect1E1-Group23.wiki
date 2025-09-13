@@ -193,8 +193,8 @@ La generación de las etiquetas para los datos entregados se puede visualizar en
   - **Rol:** Gestionó las tareas de analítica y verificó la calidad de los modelos.  
   - **Tareas:** Desarrollo y ajuste del modelo **SVM**, comparación de métricas, selección de hiperparámetros óptimos.  
   - **Tiempo dedicado:** ~5 horas.  
-  - **Retos enfrentados:** Ajustar parámetros de regularización y kernel para lograr un desempeño estable.  
-  - **Resolución:** Implementó validación cruzada y usó ChatGPT para estructurar los experimentos de búsqueda de hiperparámetros.  
+  - **Retos enfrentados:** Ajustar parámetros de regularización para lograr un desempeño estable.  
+  - **Resolución:** Implementó validación cruzada para estructurar los experimentos de búsqueda de hiperparámetros.  
 
 - **Dilan Escobar – Líder de Proyecto y de Negocio**  
   - **Rol:** Coordinador del proyecto y responsable de mantener la alineación con los objetivos de negocio.  
@@ -208,7 +208,7 @@ La generación de las etiquetas para los datos entregados se puede visualizar en
   - **Tareas:** Entrenamiento del modelo **KNN**, consolidación de resultados y realización del **video final**.  
   - **Tiempo dedicado:** ~4 horas.  
   - **Retos enfrentados:** Sintetizar los aportes del grupo en el video y presentar los resultados de manera clara.  
-  - **Resolución:** Se apoyó en herramientas de edición y en el guion generado en conjunto con el equipo.  
+  - **Resolución:** Se apoyó en herramientas de edición y generó el guión para el video.
 
 ---
 
@@ -221,14 +221,23 @@ La generación de las etiquetas para los datos entregados se puede visualizar en
 ---
 
 ### Distribución de puntos (100)  
-- Tomás Velásquez: **34 puntos** (análisis y modelo final con mejor desempeño).  
-- Dilan Escobar: **36 puntos** (coordinación, preparación de datos y consolidación de la entrega).  
-- Daniel Espitia: **30 puntos** (modelo KNN y realización del video final).  
+- Tomás Velásquez: **33 puntos** (análisis y modelo final con mejor desempeño).  
+- Dilan Escobar: **33 puntos** (coordinación, preparación de datos y consolidación de la entrega).  
+- Daniel Espitia: **33 puntos** (modelo KNN y realización del video final).  
 
 ---
 
-### Puntos a mejorar para la siguiente entrega  
-- Establecer un cronograma más detallado con entregables intermedios claros.  
-- Incrementar la frecuencia de reuniones de seguimiento para evitar retrasos.  
-- Documentar desde el inicio los cambios realizados en cada modelo para facilitar la comparación.  
-- Repartir de manera más equilibrada las horas de dedicación de cada integrante.  
+### Reuniones del grupo  
+Considerando que el proyecto inició el **lunes 28 de agosto de 2025** y finalizó el **13 de septiembre de 2025**, se llevaron a cabo las siguientes reuniones:  
+
+- **Reunión de lanzamiento y planeación (28 de agosto de 2025):**  
+  Definición de roles y forma de trabajo del grupo. Se generó una lluvia de ideas sobre cómo resolver el proyecto.  
+
+- **Reunión de ideación (30 de agosto de 2025):**  
+  Una vez explorados los datos, se definió la organización objetivo, el rol dentro de ella y la estrategia de cómo se beneficiaría de la solución analítica.  
+
+- **Reuniones de seguimiento (4 y 8 de septiembre de 2025):**  
+  Se hicieron reuniones cortas para verificar avances. También se intercambiaron correos con reportes de progreso entre integrantes.  
+
+- **Reunión de finalización (12 de septiembre de 2025):**  
+  Se consolidó el trabajo final, se verificaron los entregables y se analizaron los puntos a mejorar para la siguiente etapa del proyecto.  
