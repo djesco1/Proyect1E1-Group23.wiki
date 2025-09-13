@@ -123,3 +123,32 @@ El código completo con la construcción de los modelos, entrenamiento y evaluac
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
 
 ---
+
+## Sección 4. Resultados 
+
+### a. Descripción de los resultados obtenidos
+Se evaluaron tres algoritmos de clasificación de texto para asignar automáticamente opiniones a tres Objetivos de Desarrollo Sostenible (ODS): **ODS 1 (Fin de la pobreza)**, **ODS 3 (Salud y bienestar)** y **ODS 4 (Educación de calidad)**.  
+
+Los principales hallazgos de las métricas son:
+
+- **Random Forest**
+  - Accuracy en prueba: **94.2%**
+  - Precisión y recall altos en ODS 1 y ODS 3 (>0.91).
+  - El mayor reto estuvo en ODS 4 (recall 0.86), donde algunos textos fueron confundidos con ODS 3.
+  - Fortalezas: robustez y manejo de alta dimensionalidad.
+
+- **SVM (Support Vector Machine)**
+  - Accuracy en validación: **98.3%**
+  - Accuracy en prueba: **96.7%**
+  - Presenta el mejor desempeño general entre los tres modelos, con precisión y recall balanceados en las tres clases.
+  - Errores mínimos en la clasificación, con una excelente capacidad de generalización.
+  - Fortalezas: modelo lineal muy eficaz con textos vectorizados.
+
+- **KNN (K-Nearest Neighbors con similitud coseno)**
+  - Accuracy en validación: **95.9%**
+  - Accuracy en prueba: **96.3%**
+  - ODS 1 obtuvo recall casi perfecto (0.98), mostrando gran capacidad para identificar esta clase.
+  - El ODS 4 tuvo recall algo menor (0.95), con algunos textos confundidos con ODS 3.
+  - Fortalezas: simplicidad y buena capacidad de detección en clases balanceadas.
+
+En general, **los tres modelos superaron el 94% de accuracy en prueba**, lo que confirma la viabilidad de aplicar técnicas de aprendizaje automático en la clasificación de opiniones según ODS.
