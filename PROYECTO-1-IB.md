@@ -179,3 +179,56 @@ El análisis de palabras no solo muestra la capacidad predictiva del modelo, sin
 - Proporciona un **respaldo empírico** que valida la percepción ciudadana con herramientas analíticas.  
 
 En síntesis, la utilidad de esta información radica en que ayuda a la organización a **priorizar acciones, optimizar recursos y diseñar estrategias más focalizadas**, asegurando que las iniciativas contribuyan de forma directa al cumplimiento de los Objetivos de Desarrollo Sostenible.
+
+### Entrega de datos compartidos
+
+La generación de las etiquetas para los datos entregados se puede visualizar en la ultima sección del notebook.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/15sWmi7daojtKRy9yREYK3mavuvxzBt6d?usp=sharing)
+
+## Sección 5.  Trabajo en equipo  
+
+### Roles y tareas realizadas por cada integrante  
+
+- **Tomás Velásquez – Líder de Analítica**  
+  - **Rol:** Gestionó las tareas de analítica y verificó la calidad de los modelos.  
+  - **Tareas:** Desarrollo y ajuste del modelo **SVM**, comparación de métricas, selección de hiperparámetros óptimos.  
+  - **Tiempo dedicado:** ~18 horas.  
+  - **Retos enfrentados:** Ajustar parámetros de regularización y kernel para lograr un desempeño estable.  
+  - **Resolución:** Implementó validación cruzada y usó ChatGPT para estructurar los experimentos de búsqueda de hiperparámetros.  
+
+- **Dilan Escobar – Líder de Proyecto y de Negocio**  
+  - **Rol:** Coordinador del proyecto y responsable de mantener la alineación con los objetivos de negocio.  
+  - **Tareas:** Desarrollo del modelo **Random Forest**, documentación de resultados, coordinación de reuniones y consolidación de la entrega final.  
+  - **Tiempo dedicado:** ~20 horas.  
+  - **Retos enfrentados:** Manejar el balance entre calidad de contribución y cumplimiento de plazos del equipo.  
+  - **Resolución:** Propuso cronogramas internos y utilizó ChatGPT para mejorar la redacción de entregables y correos al grupo.  
+
+- **Daniel Espitia – Líder de Datos**  
+  - **Rol:** Responsable de la gestión de los datos y su disponibilidad para todo el grupo.  
+  - **Tareas:** Preparación de los conjuntos de prueba, limpieza inicial de datos y entrenamiento del modelo **KNN**.  
+  - **Tiempo dedicado:** ~15 horas.  
+  - **Retos enfrentados:** Estandarizar los datos y evitar el sobreajuste del modelo.  
+  - **Resolución:** Uso de normalización y división de los conjuntos de datos con el apoyo de bibliotecas de Python.  
+
+---
+
+### Uso de ChatGPT en el proceso  
+- Ayuda en la estructuración de los experimentos analíticos (SVM y Random Forest).  
+- Generación de ejemplos de código en Python para clasificación de textos.  
+- Mejora en la redacción de la documentación, incluyendo esta wiki.  
+- Orientación en la interpretación de métricas de desempeño (F1-score, precisión, recall).  
+
+---
+
+### Distribución de puntos (100)  
+- Tomás Velásquez: **34 puntos** (análisis y modelo final con mejor desempeño).  
+- Dilan Escobar: **36 puntos** (coordinación, modelo Random Forest y consolidación del entregable).  
+- Daniel Espitia: **30 puntos** (gestión de datos y modelo KNN).  
+
+---
+
+### Puntos a mejorar para la siguiente entrega  
+- Establecer un cronograma más detallado con entregables intermedios claros.  
+- Incrementar la frecuencia de reuniones de seguimiento para evitar retrasos.  
+- Documentar desde el inicio los cambios realizados en cada modelo para facilitar la comparación.  
+- Repartir de manera más equilibrada las horas de dedicación de cada integrante.  
