@@ -192,23 +192,23 @@ La generación de las etiquetas para los datos entregados se puede visualizar en
 - **Tomás Velásquez – Líder de Analítica**  
   - **Rol:** Gestionó las tareas de analítica y verificó la calidad de los modelos.  
   - **Tareas:** Desarrollo y ajuste del modelo **SVM**, comparación de métricas, selección de hiperparámetros óptimos.  
-  - **Tiempo dedicado:** ~18 horas.  
+  - **Tiempo dedicado:** ~5 horas.  
   - **Retos enfrentados:** Ajustar parámetros de regularización y kernel para lograr un desempeño estable.  
   - **Resolución:** Implementó validación cruzada y usó ChatGPT para estructurar los experimentos de búsqueda de hiperparámetros.  
 
 - **Dilan Escobar – Líder de Proyecto y de Negocio**  
   - **Rol:** Coordinador del proyecto y responsable de mantener la alineación con los objetivos de negocio.  
-  - **Tareas:** Desarrollo del modelo **Random Forest**, documentación de resultados, coordinación de reuniones y consolidación de la entrega final.  
-  - **Tiempo dedicado:** ~20 horas.  
+  - **Tareas:** Preparación de los datos, desarrollo del modelo **Random Forest**, documentación de resultados, coordinación de reuniones y consolidación de la entrega final.  
+  - **Tiempo dedicado:** ~6 horas.  
   - **Retos enfrentados:** Manejar el balance entre calidad de contribución y cumplimiento de plazos del equipo.  
   - **Resolución:** Propuso cronogramas internos y utilizó ChatGPT para mejorar la redacción de entregables y correos al grupo.  
 
-- **Daniel Espitia – Líder de Datos**  
-  - **Rol:** Responsable de la gestión de los datos y su disponibilidad para todo el grupo.  
-  - **Tareas:** Preparación de los conjuntos de prueba, limpieza inicial de datos y entrenamiento del modelo **KNN**.  
-  - **Tiempo dedicado:** ~15 horas.  
-  - **Retos enfrentados:** Estandarizar los datos y evitar el sobreajuste del modelo.  
-  - **Resolución:** Uso de normalización y división de los conjuntos de datos con el apoyo de bibliotecas de Python.  
+- **Daniel Espitia – Líder de Comunicaciones**  
+  - **Rol:** Encargado de apoyar en la presentación final y la consolidación del material de entrega.  
+  - **Tareas:** Entrenamiento del modelo **KNN**, consolidación de resultados y realización del **video final**.  
+  - **Tiempo dedicado:** ~4 horas.  
+  - **Retos enfrentados:** Sintetizar los aportes del grupo en el video y presentar los resultados de manera clara.  
+  - **Resolución:** Se apoyó en herramientas de edición y en el guion generado en conjunto con el equipo.  
 
 ---
 
@@ -222,8 +222,8 @@ La generación de las etiquetas para los datos entregados se puede visualizar en
 
 ### Distribución de puntos (100)  
 - Tomás Velásquez: **34 puntos** (análisis y modelo final con mejor desempeño).  
-- Dilan Escobar: **36 puntos** (coordinación, modelo Random Forest y consolidación del entregable).  
-- Daniel Espitia: **30 puntos** (gestión de datos y modelo KNN).  
+- Dilan Escobar: **36 puntos** (coordinación, preparación de datos y consolidación de la entrega).  
+- Daniel Espitia: **30 puntos** (modelo KNN y realización del video final).  
 
 ---
 
