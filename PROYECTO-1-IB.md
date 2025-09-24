@@ -203,14 +203,14 @@ El video lo pueden consultar desde este link:
 - **Dilan Escobar – Líder de Proyecto y de Negocio**  
   - **Rol:** Coordinador del proyecto y responsable de mantener la alineación con los objetivos de negocio.  
   - **Tareas:** Preparación de los datos, desarrollo del modelo **Random Forest**, documentación de resultados, coordinación de reuniones y consolidación de la entrega final.  
-  - **Tiempo dedicado:** ~6 horas.  
+  - **Tiempo dedicado:** ~5 horas.  
   - **Retos enfrentados:** Manejar el balance entre calidad de contribución y cumplimiento de plazos del equipo.  
   - **Resolución:** Propuso cronogramas internos y utilizó ChatGPT para mejorar la redacción de entregables y correos al grupo.  
 
 - **Daniel Espitia – Líder de Comunicaciones**  
   - **Rol:** Encargado de apoyar en la presentación final y la consolidación del material de entrega.  
   - **Tareas:** Entrenamiento del modelo **KNN**, consolidación de resultados y realización del **video final**.  
-  - **Tiempo dedicado:** ~4 horas.  
+  - **Tiempo dedicado:** ~5 horas.  
   - **Retos enfrentados:** Sintetizar los aportes del grupo en el video y presentar los resultados de manera clara.  
   - **Resolución:** Se apoyó en herramientas de edición y generó el guión para el video.
 
