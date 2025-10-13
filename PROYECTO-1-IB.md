@@ -353,3 +353,51 @@ El código implementa un **sistema de clasificación de textos en español** uti
 En este proyecto se implementa **el reentrenamiento completo (Full retraining)**. Cada vez que se reciben nuevos textos y labels, estos se combinan con los datos históricos almacenados en `datos_historicos.pkl` y se vuelve a entrenar todo el pipeline desde cero. Esta estrategia asegura que el modelo aproveche **toda la información disponible** y mantenga un rendimiento estable, aunque implique un mayor tiempo de entrenamiento a medida que el dataset crece.
 
 ## Sección 5. Trabajo en equipo.  
+
+### Integrantes del grupo
+- **Dilan Escobar**
+- **Tomas Velásquez**
+- **Daniel Espitia**
+
+---
+
+### Roles y Tareas Realizadas
+
+| Integrante        | Rol Principal / Secundario                                     | Tareas Realizadas                                                                                          | Horas Dedicadas | Algoritmo / Herramienta Trabajada           |
+|------------------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------|--------------------------------------------|
+| Dilan Escobar     | Líder de proyecto / Ingeniero de software (diseño)           | - Coordinación de reuniones y planeación de entregables<br>- Subida de entregables<br>- Revisión de tareas del grupo<br>- Diseño de la aplicación y generación de video de resultados | 15             | LinearSVC, Pipeline de preprocesamiento   |
+| Tomas Velásquez   | Ingeniero de datos / Ingeniero de software (desarrollo)      | - Construcción del dataset combinado<br>- Limpieza y preprocesamiento de textos<br>- Desarrollo de la aplicación final y testing | 12             | TfidfVectorizer, FastAPI                   |
+| Daniel Espitia    | Ingeniero de software (desarrollo) / Apoyo en datos          | - Implementación de endpoints de la API<br>- Integración del pipeline SVM<br>- Documentación de métricas y pruebas de rendimiento | 13             | FastAPI, Pandas, Joblib                     |
+
+---
+
+### Retos Enfrentados y Soluciones
+
+- **Reto 1:** Inconsistencia en la cantidad de datos vs labels → causaba errores de entrenamiento  
+  **Solución:** Verificación y corrección de datasets antes de entrenar, asegurando que `X` y `y` tengan la misma longitud.
+
+- **Reto 2:** Configuración del `TfidfVectorizer` con pocos documentos → provocaba `ValueError`  
+  **Solución:** Ajuste de `min_df` y `max_df` a valores compatibles con la cantidad de textos disponibles.
+
+- **Reto 3:** Coordinación de tareas y seguimiento del proyecto  
+  **Solución:** Establecimiento de reuniones semanales de seguimiento y asignación clara de roles.
+
+---
+
+### Distribución de Puntos (Total: 100)
+
+| Integrante        | Puntos Asignados |
+|------------------|----------------|
+| Dilan Escobar     | 33,3             |
+| Tomas Velásquez   | 33,3             |
+| Daniel Espitia    | 33,3             |
+
+**Comentarios:** La distribución se basa en compromiso, cumplimiento de tareas y participación equitativa. Para la siguiente entrega, se sugiere mejorar la documentación y la integración de los módulos de la aplicación para agilizar el proceso de pruebas y validación.
+
+---
+
+### Reuniones del Grupo
+
+1. **Reunión de lanzamiento y planeación:** Definición de roles, asignación de tareas y lluvia de ideas sobre la implementación del proyecto.  
+2. **Reuniones de seguimiento:** Mínimo dos reuniones semanales cortas y correos de avance según la necesidad del grupo.  
+3. **Reunión de finalización:** Consolidación del trabajo, revisión de resultados, análisis de métricas y puntos a mejorar para el siguiente proyecto.
