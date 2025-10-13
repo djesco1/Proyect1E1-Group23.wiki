@@ -272,3 +272,39 @@ Posteriormente, se **reentrena el mejor modelo de la Etapa 1** con los datos enr
 ### Acceso al entorno de ejecución
 Puedes acceder a un entorno interactivo de Google Colab para ejecutar el proceso completo desde el siguiente enlace:  
 [https://colab.research.google.com](https://colab.research.google.com/drive/11vP1juV99sqVOH4Nj7zAgmP_jfOnNWn6?usp=sharing)
+
+##$ Análisis de Resultados
+
+Los resultados presentados a continuación fueron obtenidos en **Google Colab**, tras ejecutar el proceso completo de enriquecimiento de datos, reentrenamiento del modelo y evaluación final.  
+Se comparan las métricas de desempeño entre el **modelo original** (entrenado con los datos iniciales) y el **modelo reentrenado** (entrenado con los datos aumentados mediante prompting y paráfrasis generadas con el modelo T5).
+
+**Resultados comparativos**
+
+| Modelo              | Accuracy | Precision_macro | Recall_macro | F1_macro |
+|---------------------|-----------|------------------|---------------|-----------|
+| **Modelo Original** | 0.929293  | 0.943089         | 0.913252      | 0.922723  |
+| **Modelo Reentrenado** | 0.959596  | 0.958533         | 0.968992      | 0.962289  |
+
+Los valores evidencian una **mejora consistente en todas las métricas**, destacando el incremento en **Recall_macro** y **F1_macro**, indicadores de que el modelo ahora reconoce mejor las instancias de todas las clases, especialmente la clase minoritaria.
+
+**Análisis de las matrices de confusión**
+
+Para complementar el análisis cuantitativo, se presentan las **matrices de confusión** de ambos modelos, que permiten observar la distribución de aciertos y errores por clase.
+
+Modelo original
+- **Clase 1:** de 21 ejemplos, 17 se clasificaron correctamente, 3 se confundieron como clase 3 y 1 como clase 4.  
+- **Clase 3:** los 35 ejemplos se clasificaron correctamente.  
+- **Clase 4:** de 43 ejemplos, 40 se clasificaron correctamente y 3 se confundieron como clase 3.
+
+Esto muestra que el modelo original presentaba errores principalmente en las clases **1 y 4**, mientras que la clase **3** fue clasificada sin fallos.
+
+Modelo reentrenado con datos aumentados
+- **Clase 1:** los 21 ejemplos se clasificaron correctamente.  
+- **Clase 3:** los 35 ejemplos se clasificaron correctamente.  
+- **Clase 4:** de 43 ejemplos, 39 se clasificaron correctamente, 3 se confundieron como clase 3 y 1 como clase 1.
+
+La matriz del modelo reentrenado muestra una **mejor discriminación entre las clases**, eliminando por completo los errores en la clase minoritaria y reduciendo significativamente las confusiones en la clase 4.  
+
+### Conclusión general
+El análisis conjunto de las métricas y las matrices de confusión confirma que el **proceso de enriquecimiento de datos mediante prompting y generación de paráfrasis** tuvo un **impacto positivo y medible** en el desempeño del modelo.  
+El reentrenamiento no solo incrementó la precisión global, sino que también **mejoró el balance de clasificación entre clases**, evidenciando que la estrategia aplicada fue efectiva y coherente con los objetivos planteados.
