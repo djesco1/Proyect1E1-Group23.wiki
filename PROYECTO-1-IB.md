@@ -308,3 +308,46 @@ La matriz del modelo reentrenado muestra una **mejor discriminación entre las c
 ### Conclusión general
 El análisis conjunto de las métricas y las matrices de confusión confirma que el **proceso de enriquecimiento de datos mediante prompting y generación de paráfrasis** tuvo un **impacto positivo y medible** en el desempeño del modelo.  
 El reentrenamiento no solo incrementó la precisión global, sino que también **mejoró el balance de clasificación entre clases**, evidenciando que la estrategia aplicada fue efectiva y coherente con los objetivos planteados.
+
+## Sección 2. (15%) Proceso de automatización del proceso de preparación de datos, construcción del modelo, persistencia del modelo y acceso por medio de API.
+
+## Descripción breve del funcionamiento del código
+
+El código implementa un **sistema de clasificación de textos en español** utilizando un pipeline de `scikit-learn` compuesto por un `TfidfVectorizer` y un clasificador `LinearSVC`. Primero, los textos se **limpian y preprocesan**, eliminando URLs, números, signos de puntuación y palabras vacías (stopwords), además de aplicar **stemming**. Luego, los datos combinados (originales y nuevos) se usan para entrenar el pipeline, que se guarda con `joblib` para reutilización posterior. Adicionalmente, se implementa una **API con FastAPI** con dos endpoints: uno para predecir nuevas entradas y otro para reentrenar el modelo con datos adicionales, calculando métricas de rendimiento como precisión, recall y F1 macro.
+
+---
+
+## Definiciones de reentrenamiento
+
+### 1. Reentrenamiento completo (Full retraining)
+**Descripción:** Cada vez que se reciben nuevos datos, se combina todo el dataset histórico con los datos nuevos y se vuelve a entrenar el modelo desde cero.  
+**Ventajas:**
+- Asegura que el modelo siempre vea toda la información disponible.
+- Evita sesgos que puedan surgir de entrenar solo con los datos recientes.
+**Desventajas:**
+- Consume más tiempo y recursos a medida que el dataset crece.
+- Puede ser innecesario si los datos nuevos son pocos y no aportan mucho.
+
+### 2. Reentrenamiento incremental (Incremental learning)
+**Descripción:** Se actualiza el modelo existente únicamente con los nuevos datos sin volver a entrenar con los datos antiguos.  
+**Ventajas:**
+- Rápido y eficiente, adecuado para datasets grandes.
+- Permite actualizar el modelo continuamente sin mucho costo computacional.
+**Desventajas:**
+- Puede perder información importante de los datos antiguos.
+- No todos los modelos soportan aprendizaje incremental (LinearSVC no lo soporta de forma nativa).
+
+### 3. Reentrenamiento por ventana deslizante (Sliding window)
+**Descripción:** Se entrena el modelo solo con un subconjunto reciente de datos, descartando los más antiguos.  
+**Ventajas:**
+- Mantiene el modelo actualizado con tendencias recientes.
+- Reduce el tamaño del dataset a entrenar, optimizando recursos.
+**Desventajas:**
+- Pierde información histórica importante.
+- Puede generar inestabilidad si los datos recientes son muy distintos a los anteriores.
+
+---
+
+## Estrategia implementada en el proyecto
+
+En este proyecto se implementa **el reentrenamiento completo (Full retraining)**. Cada vez que se reciben nuevos textos y labels, estos se combinan con los datos históricos almacenados en `datos_historicos.pkl` y se vuelve a entrenar todo el pipeline desde cero. Esta estrategia asegura que el modelo aproveche **toda la información disponible** y mantenga un rendimiento estable, aunque implique un mayor tiempo de entrenamiento a medida que el dataset crece.
