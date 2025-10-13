@@ -245,3 +245,30 @@ Considerando que el proyecto inició el **lunes 28 de agosto de 2025** y finaliz
 
 - **Reunión de finalización (12 de septiembre de 2025):**  
   Se consolidó el trabajo final, se verificaron los entregables y se analizaron los puntos a mejorar para la siguiente etapa del proyecto.  
+
+# Etapa 2. Ajuste, automatización y uso de modelos de analítica de textos. 
+
+## Sección 1. Aumentación de datos y reentrenamiento del modelo.
+
+### Descripción general
+En esta etapa se define y justifica la **estrategia de enriquecimiento de datos mediante prompting**, con el objetivo de mejorar el balance de clases y aumentar la robustez del modelo de clasificación.  
+La técnica empleada consiste en generar nuevos ejemplos sintéticos para la clase minoritaria utilizando un modelo de lenguaje especializado en paráfrasis.  
+Los ejemplos generados son pertinentes, contribuyen a equilibrar las clases y el proceso se documenta paso a paso.
+
+### Estrategia de prompting utilizada
+Se configura un modelo **T5 especializado en paráfrasis**:  
+[`ramsrigouthamg/t5_paraphraser`](https://huggingface.co/ramsrigouthamg/t5_paraphraser)
+
+Este modelo permite generar versiones alternativas de un texto dado, manteniendo el significado original pero modificando su estructura.  
+La función `generar_parafrasis_t5` toma un texto de entrada y devuelve varias paráfrasis (por defecto 3).  
+Se realiza un preprocesamiento del texto para adaptarlo al modelo, se generan las secuencias de manera probabilística (`do_sample=True`, `top_k=120`, `top_p=0.95`) para obtener diversidad, y finalmente se decodifican las salidas para obtener cadenas limpias.
+
+### Aplicación práctica
+La generación de paráfrasis se utiliza para **aumentación de datos**, específicamente para crear ejemplos sintéticos de la clase minoritaria.  
+Esto permite mejorar el balance del conjunto de datos y entrenar modelos más estables y generalizables.
+
+Posteriormente, se **reentrena el mejor modelo de la Etapa 1** con los datos enriquecidos, y se presenta una **tabla comparativa de métricas (Precision, Recall, F1)** evidenciando las mejoras obtenidas tras la aumentación.
+
+### Acceso al entorno de ejecución
+Puedes acceder a un entorno interactivo de Google Colab para ejecutar el proceso completo desde el siguiente enlace:  
+[https://colab.research.google.com](https://colab.research.google.com/drive/11vP1juV99sqVOH4Nj7zAgmP_jfOnNWn6?usp=sharing)
