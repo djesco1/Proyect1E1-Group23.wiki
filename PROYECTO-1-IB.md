@@ -401,3 +401,119 @@ En este proyecto se implementa **el reentrenamiento completo (Full retraining)**
 1. **Reunión de lanzamiento y planeación:** Definición de roles, asignación de tareas y lluvia de ideas sobre la implementación del proyecto.  
 2. **Reuniones de seguimiento:** Mínimo dos reuniones semanales cortas y correos de avance según la necesidad del grupo.  
 3. **Reunión de finalización:** Consolidación del trabajo, revisión de resultados, análisis de métricas y puntos a mejorar para el siguiente proyecto.
+
+## Sección 3. Desarrollo de la aplicación y justificación.  
+
+### Usuario / Rol y por qué le importa
+
+El usuario natural de la aplicación es un **analista de políticas públicas o planificador del UNFPA** (o de una Secretaría de Planeación) que trabaja con **participación ciudadana y seguimiento de la Agenda 2030**.  
+Su tarea es **leer grandes volúmenes de opiniones** y vincularlas con los ODS:
+
+- **ODS 1:** Fin de la pobreza  
+- **ODS 3:** Salud y bienestar  
+- **ODS 4:** Educación de calidad  
+
+El proyecto busca **automatizar esa clasificación** y ponerla en manos del usuario final mediante una **aplicación web** con capacidad de **predicción y reentrenamiento continuo**, lo que le permite pasar de lectura manual a **analítica reproducible**.
+
+---
+
+### Conexión con el proceso de negocio
+
+La aplicación se integra en el flujo de planificación participativa:
+
+> Captura de opiniones → Clasificación por ODS → Salidas accionables (tablas, gráficas, descargas) → Retroalimentación del modelo con nuevos datos etiquetados
+
+Esta cadena responde a los requerimientos de la Etapa 2 del proyecto:
+
+- Exponer un **endpoint de predicción** (`/predict`): lista de textos entra, lista de predicciones sale.  
+- Exponer un **endpoint de reentrenamiento** (`/retrain`): devuelve métricas de desempeño (Precision, Recall, F1) y persiste la nueva versión del modelo.
+
+En conjunto, esta app constituye la **“capa analítica”** conectada con la **“capa de decisión”** que usan los equipos del UNFPA o entidades públicas para análisis territorial y priorización.
+
+---
+
+### Utilidad práctica
+
+1. **Acelera el mapeo de opiniones** a ODS 1, 3 y 4 para informes rápidos, mesas técnicas y priorización territorial.  
+2. **Estandariza criterios:** la misma entrada produce la misma etiqueta, con trazabilidad y métricas que sustentan decisiones.  
+3. **Aprende en producción:** el usuario puede reentrenar el modelo cuando cambia el lenguaje ciudadano (*drift*), validando mejoras con métricas antes de adoptarlo.
+
+---
+
+### Riesgos y mitigaciones
+
+#### 1. Calidad y sesgo de datos
+- **Riesgo:** clases minoritarias (por ejemplo ODS 1) subrepresentadas → modelo degradado.  
+- **Mitigación:** aumentar datos por clase, monitorear métricas por clase y reentrenar al detectar caídas.
+
+#### 2. Deriva temporal (*drift*)
+- **Riesgo:** el vocabulario cambia con el tiempo.  
+- **Mitigación:** usar el endpoint `/retrain` con gobernanza de versiones y evaluación previa antes de promover nuevos modelos.
+
+#### 3. Riesgo operativo / tecnológico
+- **Riesgo:** problemas de despliegue o consumo inconsistente de endpoints.  
+- **Mitigación:** APIs REST bien documentadas, pipeline reproducible y registro de logs estandarizado.
+
+---
+
+### Beneficios para el rol y la organización
+
+1. **Eficiencia y cobertura:** permite procesar cientos o miles de textos con el mismo esfuerzo, liberando tiempo del equipo para análisis de políticas e intervenciones.  
+2. **Gobernanza y transparencia:** las métricas integradas (Precision, Recall, F1) justifican cuándo confiar o actualizar el modelo.  
+3. **Impacto en decisiones:** conecta automáticamente la voz ciudadana con los ODS 1/3/4, apoyando la priorización de programas de pobreza, salud y educación con evidencia actual.
+
+---
+
+### Recursos informáticos y despliegue
+
+#### Entrenamiento y reentrenamiento
+
+- **CPU/RAM:** suficiente para TF-IDF + LinearSVC (no requiere GPU).  
+  > Recomendado: 2–4 núcleos, 4–8 GB RAM.  
+- **Almacenamiento:** dataset histórico (CSV/Parquet), artefacto del modelo (binario) y logs.  
+- **Workers/Jobs:** para ejecutar el reentrenamiento disparado desde la app y registrar métricas (Precision, Recall, F1).  
+
+#### Ejecución (inferencia)
+
+- **Servicio web:** FastAPI con `/predict` que recibe una o más instancias y devuelve predicciones en el mismo orden.  
+- **Infraestructura:** contenedor ligero con 1–2 vCPU y 1–2 GB RAM para carga moderada.  
+- **Opcional:** caché o colero si hay picos de solicitudes.
+
+#### Persistencia
+
+- **Repositorio de modelos:** almacenamiento versionado del binario vigente (requisito del proyecto).  
+- **Logs:** entradas/salidas y métricas posteriores al reentrenamiento, garantizando trazabilidad.
+
+#### Despliegue
+
+- **Frontend:** Next.js (con shadcn/ui) consume los endpoints `/predict` y `/retrain`.  
+- **Backend:** FastAPI con CI/CD básico (reconstrucción de imagen + reinicio tras cambios de modelo).  
+- **Acceso:** API disponible vía HTTPS, con documentación OpenAPI.
+
+---
+
+### Integración institucional
+
+La aplicación se incorpora como **módulo analítico** dentro del ciclo de participación y planeación:
+
+> Mesa de ideación → Captura de opiniones → Clasificación ODS → Exportación → Tableros institucionales o SIG
+
+El uso puede ser **por lotes o en tiempo real**, lo que facilita su adopción como **microservicio reutilizable** por otras áreas de la organización.
+
+---
+
+### Riesgos para el usuario final
+
+| Riesgo | Descripción | Mitigación |
+|--------|--------------|-------------|
+| **Errores de clasificación** | Una etiqueta incorrecta puede influir en decisiones de política. | Mostrar explicaciones y métricas; validar antes de adoptar versiones. |
+| **Desactualización del modelo** | Drift lingüístico reduce desempeño. | Reentrenar periódicamente y comparar métricas. |
+| **Sesgos de datos** | Clases o regiones subrepresentadas distorsionan resultados. | Aumentar datos y balancear clases. |
+| **Privacidad** | Opiniones pueden contener información sensible. | Anonimizar antes del almacenamiento. |
+
+---
+
+### Resumen
+
+El sistema entrega al analista una **aplicación web con predicción múltiple y reentrenamiento supervisado**, conectada directamente con el flujo de priorización de ODS.  
+Aporta **velocidad, trazabilidad y mejora continua**, mitigando riesgos mediante métricas, versionado del modelo y buenas prácticas de gestión de datos.
