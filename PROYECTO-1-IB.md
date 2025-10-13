@@ -365,9 +365,9 @@ En este proyecto se implementa **el reentrenamiento completo (Full retraining)**
 
 | Integrante        | Rol Principal / Secundario                                     | Tareas Realizadas                                                                                          | Horas Dedicadas | Algoritmo / Herramienta Trabajada           |
 |------------------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------|--------------------------------------------|
-| Dilan Escobar     | Líder de proyecto / Ingeniero de software (diseño)           | - Coordinación de reuniones y planeación de entregables<br>- Subida de entregables<br>- Revisión de tareas del grupo<br>- Diseño de la aplicación y generación de video de resultados | 15             | LinearSVC, Pipeline de preprocesamiento   |
-| Tomas Velásquez   | Ingeniero de datos / Ingeniero de software (desarrollo)      | - Construcción del dataset combinado<br>- Limpieza y preprocesamiento de textos<br>- Desarrollo de la aplicación final y testing | 12             | TfidfVectorizer, FastAPI                   |
-| Daniel Espitia    | Ingeniero de software (desarrollo) / Apoyo en datos          | - Implementación de endpoints de la API<br>- Integración del pipeline SVM<br>- Documentación de métricas y pruebas de rendimiento | 13             | FastAPI, Pandas, Joblib                     |
+| Dilan Escobar     | Líder de proyecto / Ingeniero de software (diseño)           | - Coordinación de reuniones y planeación de entregables<br>- Subida de entregables<br>- Revisión de tareas del grupo<br>- Diseño de la aplicación y generación de video de resultados | 8             | LinearSVC, Pipeline de preprocesamiento   |
+| Tomas Velásquez   | Ingeniero de datos / Ingeniero de software (desarrollo)      | - Construcción del dataset combinado<br>- Limpieza y preprocesamiento de textos<br>- Desarrollo de la aplicación final y testing | 8             | TfidfVectorizer, FastAPI                   |
+| Daniel Espitia    | Ingeniero de software (desarrollo) / Apoyo en datos          | - Implementación de endpoints de la API<br>- Integración del pipeline SVM<br>- Documentación de métricas y pruebas de rendimiento | 8             | FastAPI, Pandas, Joblib                     |
 
 ---
 
