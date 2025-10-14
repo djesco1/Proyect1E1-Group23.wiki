@@ -551,7 +551,9 @@ La sesión contó con **Jimena Tintinago**, Presidenta de AIESEC en Colombia
   - **Exportación (CSV)** para facilitar reportes internos.
 
 ---
-
+### Video
+Link: https://www.loom.com/share/b5b14da9d5ab4118bd0f48c4bb4afef3?sid=9da390fa-04e0-4245-985d-3a5a1027165c
+---
 ### Conclusión  
 La aplicación es **usable** para clasificar e interpretar retroalimentación de voluntarios y ofrece **valor para monitorear el alineamiento proyecto–ODS**.  
 Para uso operativo a escala, se recomienda **ampliar la interfaz** con filtros, exportaciones y mejor señalización, lo que incrementará su eficiencia y adopción interna.
