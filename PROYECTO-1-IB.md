@@ -558,5 +558,103 @@ Link: https://www.loom.com/share/f2a7e13228f94e758dcd7e15e62ab456?sid=acc30724-3
 [Proyecto1Etapa2Grupo43.pdf](https://github.com/user-attachments/files/22894742/Proyecto1Etapa2Grupo43.pdf)
 ---
 ### Conclusión  
-La aplicación es **usable** para clasificar e interpretar retroalimentación de voluntarios y ofrece **valor para monitorear el alineamiento proyecto–ODS**.  
-Para uso operativo a escala, se recomienda **ampliar la interfaz** con filtros, exportaciones y mejor señalización, lo que incrementará su eficiencia y adopción interna.
+
+La solución demuestra **viabilidad funcional** y **valor operativo** para clasificar y explicar retroalimentación de voluntariado contra ODS priorizados (1, 3, 4). Desde la perspectiva de ingeniería de software, el producto ya alcanza un **MVP sólido**: el flujo “pegar textos → clasificar → explorar resultados” es claro, rápido y consistente; la capa visual (cards, carruseles y gráficas) hace legible el resultado para perfiles no técnicos; y existen cimientos para **reentrenamiento** y **exportación**. A continuación, profundizo en lo que funciona, los riesgos/limitaciones y un plan pragmático para llevarlo a producción a escala.
+
+---
+
+## Qué funciona hoy
+
+* **Usabilidad del flujo principal.** El camino crítico es corto y sin fricción: entrada de textos, separación automática, clasificación y explicación básica por ODS. Las visualizaciones de confianza y la distribución de etiquetas ayudan a contextualizar el lote.
+* **Arquitectura orientada a mejora continua.** El pipeline TF-IDF + LinearSVC es **estable, rápido y económico** (latencias previsibles, footprint bajo). El módulo de reentrenamiento aporta una vía clara para adaptación local.
+* **Visualización accionable.** Gráficos de probabilidad por clase, distribuciones y resúmenes por lote/ODS permiten pasar de “predicción” a **insight operativo** (p. ej., ver si un proyecto está desviando su señal ODS con el tiempo).
+* **Base ética/privacidad.** Anonimización, mínima retención y transparencia de métricas están consideradas; esto reduce barreras de adopción institucional.
+
+---
+
+## Hallazgos de validación con AIESEC en Colombia
+
+**Contexto.** Prueba de facilidad de uso con AIESEC en Colombia (organización enfocada en paz y desarrollo del potencial humano, alineada a ODS). Objetivo: evaluar facilidad para clasificar opiniones de voluntarios y utilidad para decisiones.
+
+**Participación.** Sesión con **Jimena Tintinago**, Presidenta de AIESEC en Colombia ([[presidencia@aieseccolombia.org](mailto:presidencia@aieseccolombia.org)](mailto:presidencia@aieseccolombia.org)), como usuaria representante.
+
+**Tareas evaluadas.**
+
+1. Ingresar comentarios y ejecutar la clasificación.
+2. Interpretar resultados para priorizar respuestas y mejoras.
+3. Verificar si la clasificación ayuda a **comprobar el alineamiento** proyecto–ODS.
+
+**Resultados.**
+
+* **Facilidad:** El flujo principal fue **comprensible y rápido** para un perfil no técnico. La lectura de resultados por ODS resultó intuitiva.
+* **Utilidad percibida:** Visualizan el uso de la herramienta para **cerrar el loop** entre lo que se planea y lo que se ejecuta: validar si la experiencia del voluntario **responde al ODS del proyecto**, detectar desalineaciones tempranas (p. ej., proyecto declarado ODS 4 con feedback que cae en ODS 1) y ajustar actividades o comunicación.
+* **Oportunidades:** Filtros por proyecto/ODS/periodo, **etiquetas más visibles**, estados de carga más explícitos y **exportación CSV** para reportes internos.
+
+**Implicación:** Hay **product–market fit preliminar** para equipos de impacto/operaciones; con pequeñas mejoras de interfaz y reporting, la herramienta puede integrarse en el ciclo operativo trimestral de proyectos.
+
+---
+
+## Riesgos y limitaciones técnicas actuales
+
+* **Cobertura de clases.** Modelo entrenado para ODS 1, 3, 4. Si en campo emergen temas de otros ODS, habrá “fugas semánticas”. Mitigar con **detección de “fuera de dominio”** y cola de etiquetado.
+* **Confianza/calibración.** LinearSVC no entrega probabilidades calibradas por defecto. Para decisiones automatizadas se requiere **Platt/Isotonic calibration** o migrar a modelos con scores calibrables y umbrales de aceptación.
+* **Sesgo y drift.** Cambios en lenguaje/territorio pueden degradar el desempeño. Se necesita **monitoreo de drift** (por clase y por proyecto) y reentrenos guiados por métricas macro y por ODS minoritarios.
+* **Trazabilidad de datos.** Sin un flujo de gobernanza explícito, el histórico puede fragmentarse. Hace falta **versionado de datasets y del modelo** (p. ej., MLflow/DVC) con ligadura a periodos/territorios.
+
+---
+
+## Qué falta para operar a escala (hoja de ruta priorizada)
+
+### 1) Experiencia de usuario y reporting (alto impacto, baja complejidad)
+
+* **Filtros y vistas guardadas** por proyecto, capítulo/ciudad, fecha y ODS.
+* **Exportaciones** (CSV/Sheets/BigQuery) desde cada vista/segmento.
+* **Estados de carga vacíos/errores** estandarizados; **toasts** con acciones (p. ej., “Ver registro”).
+* **Etiquetas/Badges** más prominentes (color por ODS, contadores en tiempo real).
+* **Panel “Salud del proyecto”**: % de feedback alineado vs. declarado, tendencia 4–12 semanas, alertas de desalineación.
+
+### 2) Calidad de modelo (alto impacto, media complejidad)
+
+* **Calibración de scores** + **umbral de abstención** (“Revisar manualmente”) para reducir falsos positivos.
+* **Active learning**: cola de ejemplos inciertos para etiquetado por staff/voluntarios.
+* **Reporte por clase** (F1/Precision/Recall) y **matrices de confusión** por periodo/territorio.
+* **Ampliación de cobertura** (ODS adicionales) con estrategia incremental y pruebas A/B.
+
+### 3) Plataforma y gobierno del dato (impacto sostenido)
+
+* **Versionado** de dataset y modelo (MLflow/DVC + artefactos en almacenamiento gestionado).
+* **Monitoreo** (prometheus/grafana o proveedor) de latencia, tasa de aciertos, tasa de abstención, distribución por ODS.
+* **RBAC** y **bitácoras**: quién cargó, qué entrenó, con qué datos, qué métrica resultó.
+* **Privacidad**: políticas de retención por periodo y región; anonimización en origen.
+
+---
+
+## Métricas de éxito (KPIs recomendados)
+
+* **Utilidad operacional:**
+
+  * % de proyectos con **≥80%** de feedback alineado al ODS declarado (por periodo).
+  * **Tiempo de respuesta** a hallazgos de desalineación (detección → acción).
+* **Calidad del modelo:**
+
+  * **Macro-F1 ≥ 0.80** sostenido en validación ciega trimestral.
+  * **Tasa de abstención** (cuando el modelo no está seguro) y precisión condicionada al “aceptado”.
+* **Adopción:**
+
+  * Usuarios activos mensuales, sesiones con exportaciones, vistas filtradas creadas.
+  * **NPS interno** de usuarios de operaciones.
+* **Mantenimiento:**
+
+  * Frecuencia de reentrenos, **drift** por clase, **tiempo medio de publicación** de un nuevo modelo.
+
+---
+
+## Recomendación final
+
+La aplicación es **usable** y **útil** para clasificar e interpretar retroalimentación de voluntarios y **monitorear el alineamiento proyecto–ODS**; la prueba con **AIESEC en Colombia** confirma su comprensión por perfiles no técnicos y su valor para decisiones. Para operar a escala, aconsejo:
+
+1. **Potenciar la interfaz** con filtros, vistas y exportaciones listas para auditoría interna.
+2. **Elevar la confiabilidad** del modelo con **calibración**, **abstención** y **active learning**.
+3. **Institucionalizar gobernanza y monitoreo**, con versionado de datos/modelos y métricas visibles de desempeño y drift.
+
+Con estas mejoras, el sistema puede convertirse en una **pieza estable de la operación**: aporta trazabilidad, reduce sesgos de interpretación, acelera ciclos de mejora y conecta de forma medible la experiencia del voluntario con los **ODS** que cada proyecto afirma impactar.
