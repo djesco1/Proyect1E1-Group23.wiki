@@ -517,3 +517,30 @@ El uso puede ser **por lotes o en tiempo real**, lo que facilita su adopción co
 
 El sistema entrega al analista una **aplicación web con predicción múltiple y reentrenamiento supervisado**, conectada directamente con el flujo de priorización de ODS.  
 Aporta **velocidad, trazabilidad y mejora continua**, mitigando riesgos mediante métricas, versionado del modelo y buenas prácticas de gestión de datos.
+
+## Pruebas de facilidad
+
+Prueba de facilidad de uso con AIESEC en Colombia
+
+Contexto. Realizamos una prueba de facilidad de uso con AIESEC en Colombia, organización que trabaja por la paz y el desarrollo del potencial humano y alinea sus iniciativas con los ODS. El propósito fue evaluar qué tan fácil resulta para su equipo clasificar opiniones sobre proyectos de voluntariado en Colombia usando nuestra aplicación web, y explorar su utilidad para la toma de decisiones.
+
+Participación. La sesión contó con Jimena Tintinago, Presidenta de AIESEC en Colombia (contacto: presidencia@aieseccolombia.org
+), como usuaria representante.
+
+Tareas evaluadas.
+
+Ingresar comentarios de voluntarios y ejecutar la clasificación automática.
+
+Interpretar los resultados para priorizar respuestas y mejoras.
+
+Explorar si la clasificación ayuda a verificar el alineamiento de cada proyecto con el ODS correspondiente.
+
+Hallazgos de facilidad y utilidad.
+
+El flujo principal (pegar textos → clasificar → leer resultados) fue comprensible y rápido de ejecutar para un perfil no técnico.
+
+AIESEC señaló que, más allá de la prueba, la herramienta podría usarse para evaluar con sus voluntarios si la opinión sobre lo realizado responde al objetivo del proyecto y al ODS que aborda (p. ej., detectar desalineaciones tempranas y ajustar actividades o mensajes).
+
+Como oportunidades de mejora, se identificaron funciones de filtros por proyecto/ODS, etiquetas más visibles, estados de carga, y exportación (CSV) para facilitar reportes internos.
+
+Conclusión. La aplicación es usable para clasificar e interpretar retroalimentación de voluntarios y ofrece valor para monitorear el alineamiento proyecto–ODS. Para uso operativo a escala, se recomienda ampliar la interfaz con filtros, exportaciones y mejor señalización, lo que incrementará su eficiencia y adopción interna.
