@@ -602,31 +602,6 @@ La solución demuestra **viabilidad funcional** y **valor operativo** para clasi
 * **Trazabilidad de datos.** Sin un flujo de gobernanza explícito, el histórico puede fragmentarse. Hace falta **versionado de datasets y del modelo** (p. ej., MLflow/DVC) con ligadura a periodos/territorios.
 
 ---
-
-## Qué falta para operar a escala (hoja de ruta priorizada)
-
-### 1) Experiencia de usuario y reporting (alto impacto, baja complejidad)
-
-* **Filtros y vistas guardadas** por proyecto, capítulo/ciudad, fecha y ODS.
-* **Exportaciones** (CSV/Sheets/BigQuery) desde cada vista/segmento.
-* **Estados de carga vacíos/errores** estandarizados; **toasts** con acciones (p. ej., “Ver registro”).
-* **Etiquetas/Badges** más prominentes (color por ODS, contadores en tiempo real).
-* **Panel “Salud del proyecto”**: % de feedback alineado vs. declarado, tendencia 4–12 semanas, alertas de desalineación.
-
-### 2) Calidad de modelo (alto impacto, media complejidad)
-
-* **Calibración de scores** + **umbral de abstención** (“Revisar manualmente”) para reducir falsos positivos.
-* **Active learning**: cola de ejemplos inciertos para etiquetado por staff/voluntarios.
-* **Reporte por clase** (F1/Precision/Recall) y **matrices de confusión** por periodo/territorio.
-* **Ampliación de cobertura** (ODS adicionales) con estrategia incremental y pruebas A/B.
-
-### 3) Plataforma y gobierno del dato (impacto sostenido)
-
-* **Versionado** de dataset y modelo (MLflow/DVC + artefactos en almacenamiento gestionado).
-* **Monitoreo** (prometheus/grafana o proveedor) de latencia, tasa de aciertos, tasa de abstención, distribución por ODS.
-* **RBAC** y **bitácoras**: quién cargó, qué entrenó, con qué datos, qué métrica resultó.
-* **Privacidad**: políticas de retención por periodo y región; anonimización en origen.
-
 ---
 
 ## Métricas de éxito (KPIs recomendados)
