@@ -554,6 +554,9 @@ La sesión contó con **Jimena Tintinago**, Presidenta de AIESEC en Colombia
 ### Video
 Link: https://www.loom.com/share/f2a7e13228f94e758dcd7e15e62ab456?sid=acc30724-3592-4caa-ae6a-dba93255b600
 ---
+### Documento Entrega 2
+[Proyecto1Etapa2Grupo43.pdf](https://github.com/user-attachments/files/22894742/Proyecto1Etapa2Grupo43.pdf)
+---
 ### Conclusión  
 La aplicación es **usable** para clasificar e interpretar retroalimentación de voluntarios y ofrece **valor para monitorear el alineamiento proyecto–ODS**.  
 Para uso operativo a escala, se recomienda **ampliar la interfaz** con filtros, exportaciones y mejor señalización, lo que incrementará su eficiencia y adopción interna.
