@@ -552,7 +552,7 @@ La sesión contó con **Jimena Tintinago**, Presidenta de AIESEC en Colombia
 
 ---
 ### Video
-Link: https://www.loom.com/share/b5b14da9d5ab4118bd0f48c4bb4afef3?sid=9da390fa-04e0-4245-985d-3a5a1027165c
+Link: https://www.loom.com/share/f2a7e13228f94e758dcd7e15e62ab456?sid=acc30724-3592-4caa-ae6a-dba93255b600
 ---
 ### Conclusión  
 La aplicación es **usable** para clasificar e interpretar retroalimentación de voluntarios y ofrece **valor para monitorear el alineamiento proyecto–ODS**.  
